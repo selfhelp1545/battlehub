@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BattleHub</string>
+    <string name="title_activity_main">BattleHub</string>
+    <string name="package_name">com.battlehub.ff</string>
+    <string name="custom_url_scheme">com.battlehub.ff</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_chat_short">Chats</string>
+    <string name="shortcut_chat_long">Messages &amp; Direct Chats</string>
+    <string name="shortcut_tournaments_short">Tournaments</string>
+    <string name="shortcut_tournaments_long">Tournaments &amp; Matches</string>
+</resources>

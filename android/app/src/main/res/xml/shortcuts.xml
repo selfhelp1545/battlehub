@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="chat_shortcut"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_chat"
+        android:shortcutShortLabel="@string/shortcut_chat_short"
+        android:shortcutLongLabel="@string/shortcut_chat_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.battlehub.ff"
+            android:targetClass="com.battlehub.ff.MainActivity"
+            android:data="battlehub://app/Home" />
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.battlehub.ff"
+            android:targetClass="com.battlehub.ff.MainActivity"
+            android:data="battlehub://app/Profile?openDrawer=message" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tournaments_shortcut"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_trophy"
+        android:shortcutShortLabel="@string/shortcut_tournaments_short"
+        android:shortcutLongLabel="@string/shortcut_tournaments_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.battlehub.ff"
+            android:targetClass="com.battlehub.ff.MainActivity"
+            android:data="battlehub://app/Home" />
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.battlehub.ff"
+            android:targetClass="com.battlehub.ff.MainActivity"
+            android:data="battlehub://app/Tournaments" />
+    </shortcut>
+</shortcuts>

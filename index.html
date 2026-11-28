@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Ultra-Fast CDN & API Preconnects (Zero TLS Latency) -->
+    <link rel="preconnect" href="https://ldyipboiekatotlhmyxh.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://ldyipboiekatotlhmyxh.supabase.co" />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://d3chx8gzg76fvd.cloudfront.net" crossorigin />
+    <link rel="dns-prefetch" href="https://d3chx8gzg76fvd.cloudfront.net" />
+    <link rel="preconnect" href="https://vz-7c0b96c8-011.b-cdn.net" crossorigin />
+    <link rel="dns-prefetch" href="https://vz-7c0b96c8-011.b-cdn.net" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://api.dicebear.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.dicebear.com" />
+    
+    <!-- 🛡️ Bulletproof Storage Safety Shield (Runs before ANY JS bundle) -->
+    <script>
+      (function() {
+        if (typeof window === 'undefined' || typeof Storage === 'undefined') return;
+        var origSetItem = Storage.prototype.setItem;
+        var origGetItem = Storage.prototype.getItem;
+        var ESSENTIAL = {
+          'bh_cached_auth_user': 1,
+          'fcm_token': 1,
+          'bh_mobile_active_token': 1,
+          'bh_fcm_token': 1,
+          'bh_theme': 1,
+          'language': 1
+        };
+        var pruneJunk = function(storage) {
+          try {
+            var keysToRemove = [];
+            for (var i = 0; i < storage.length; i++) {
+              var k = storage.key(i);
+              if (!k) continue;
+              if (k.indexOf('sb-') === 0 || ESSENTIAL[k]) continue;
+              if (k.indexOf('chat_cache_') === 0 || k.indexOf('bh_messages_drawer_') === 0 || k.indexOf('draft_kills_') === 0 || k.indexOf('user_reg_') === 0 || k.indexOf('battlehub_tournaments_') === 0) {
+                keysToRemove.push(k);
+              }
+            }
+            for (var j = 0; j < keysToRemove.length; j++) {
+              try { storage.removeItem(keysToRemove[j]); } catch(e) {}
+            }
+          } catch(e) {}
+        };
+        try { pruneJunk(window.localStorage); } catch(e) {}
+
+        Storage.prototype.setItem = function(key, val) {
+          try {
+            origSetItem.call(this, key, val);
+          } catch(err) {
+            try {
+              var toRemove = [];
+              for (var i = 0; i < this.length; i++) {
+                var k = this.key(i);
+                if (k && k.indexOf('sb-') !== 0 && !ESSENTIAL[k]) {
+                  toRemove.push(k);
+                }
+              }
+              for (var j = 0; j < toRemove.length; j++) {
+                try { this.removeItem(toRemove[j]); } catch(e) {}
+              }
+            } catch(e) {}
+
+            try {
+              origSetItem.call(this, key, val);
+            } catch(retryErr) {
+              try {
+                window.sessionStorage.setItem(key, val);
+              } catch(sessErr) {
+                console.warn('[StorageSafety] Storage fallback failed for', key);
+              }
+            }
+          }
+        };
+
+        Storage.prototype.getItem = function(key) {
+          try {
+            var val = origGetItem.call(this, key);
+            if (val !== null) return val;
+          } catch(e) {}
+          if (this === window.localStorage && key) {
+            try { return window.sessionStorage.getItem(key); } catch(e) {}
+          }
+          return null;
+        };
+      })();
+    </script>
+    
+    <!-- ⚡ Ultra-Fast 0ms Preloader for Profile Avatar & Custom Banner on Refresh -->
+    <script>
+      (function() {
+        try {
+          var rawUser = localStorage.getItem("bh_cached_auth_user") || localStorage.getItem("bh_cached_profile_v2");
+          var u = rawUser ? JSON.parse(rawUser) : null;
+          var pId = u ? (u.id || "me") : "me";
+          var isShivam = u && (u.email === "shopecdiv@gmail.com" || u.id === "68ee96b7cabd2c2d7af587d1");
+
+          // 1. Instant Avatar Preload (Dispatched in 0.05ms before JS bundles)
+          var av = (u && u.avatar_url && u.avatar_url.indexOf("disnbfcxycwanprgcjer") === -1 ? u.avatar_url : "") || 
+                   localStorage.getItem("bh_avatar_" + pId) || 
+                   localStorage.getItem("bh_avatar_me") || 
+                   (isShivam ? "https://ldyipboiekatotlhmyxh.supabase.co/storage/v1/object/public/media/uploads/1793495720445_up5qtl_54437.png" : "");
+          if (av && av.indexOf("disnbfcxycwanprgcjer") === -1) {
+            var lAv = document.createElement("link");
+            lAv.rel = "preload";
+            lAv.as = "image";
+            lAv.href = av;
+            lAv.fetchPriority = "high";
+            document.head.appendChild(lAv);
+          }
+
+          // 2. Instant Banner Preload (Dispatched in 0.05ms before JS bundles)
+          var bn = (u && u.banner_url) || 
+                   localStorage.getItem("bh_banner_" + pId) || 
+                   localStorage.getItem("bh_banner_me") || 
+                   localStorage.getItem("bh_banner_current") || 
+                   (isShivam ? "https://d3chx8gzg76fvd.cloudfront.net/uploads/1793896802419_1in83n_download.webp" : "");
+          if (bn) {
+            var lBn = document.createElement("link");
+            lBn.rel = "preload";
+            lBn.as = "image";
+            lBn.href = bn;
+            lBn.fetchPriority = "high";
+            document.head.appendChild(lBn);
+          }
+        } catch(e) {}
+      })();
+    </script>
+    
+    <!-- Primary Meta Tags -->
+    <title>BattleHub - Play eSports Tournaments & Win</title>
+    <meta name="title" content="BattleHub - Play eSports Tournaments & Win" />
+    <meta name="description" content="BattleHub is the ultimate eSports platform. Join daily Free Fire tournaments, custom rooms, and competitive matches to win exciting rewards. Play like a pro!" />
+    <meta name="keywords" content="BattleHub, Free Fire Tournaments, eSports, Custom Rooms, FF Tournaments, Battle Hub, Gaming Platform" />
+    <meta name="author" content="BattleHub" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.battlehub.site/" />
+    <meta property="og:title" content="BattleHub - Play eSports Tournaments & Win" />
+    <meta property="og:description" content="BattleHub is the ultimate eSports platform. Join daily Free Fire tournaments, custom rooms, and competitive matches to win exciting rewards." />
+    <meta property="og:image" content="https://www.battlehub.site/logo.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://www.battlehub.site/" />
+    <meta property="twitter:title" content="BattleHub - Play eSports Tournaments & Win" />
+    <meta property="twitter:description" content="BattleHub is the ultimate eSports platform. Join daily Free Fire tournaments, custom rooms, and competitive matches to win exciting rewards." />
+    <meta property="twitter:image" content="https://www.battlehub.site/logo.png" />
+
+  </head>
+  <body style="background-color:#000000;color:#ffffff;">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

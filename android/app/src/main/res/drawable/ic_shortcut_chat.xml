@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- BattleHub Dark Round Background -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M24,2A22,22 0 1,0 46,24,22,22 0 0,0 24,2Z"/>
+    <!-- Chat Speech Bubble in BattleHub Orange -->
+    <path
+        android:fillColor="#F35F03"
+        android:pathData="M24,12 C17.37,12 12,16.7 12,22.5 C12,25.8 13.7,28.7 16.4,30.6 C16.1,32.2 15.2,34.4 14,35.5 C15.8,35.4 18.5,34.5 20.4,33.2 C21.5,33.5 22.7,33.7 24,33.7 C30.63,33.7 36,29 36,22.5 C36,16.7 30.63,12 24,12 Z"/>
+    <!-- 3 Dots inside Bubble -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18.5,22.5 A1.75,1.75 0 1,1 22,22.5 A1.75,1.75 0 1,1 18.5,22.5 Z M22.25,22.5 A1.75,1.75 0 1,1 25.75,22.5 A1.75,1.75 0 1,1 22.25,22.5 Z M26,22.5 A1.75,1.75 0 1,1 29.5,22.5 A1.75,1.75 0 1,1 26,22.5 Z"/>
+</vector>

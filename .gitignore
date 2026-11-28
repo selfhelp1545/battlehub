@@ -1,0 +1,56 @@
+# Environment & Secrets (allow public non-secret flavor mode files)
+.env
+.env.*
+!.env.playstore
+!.env.standard
+serviceAccountKey.json
+**/serviceAccountKey.json
+google-services.json
+**/google-services.json
+firebase-adminsdk-*.json
+*.keystore
+*.jks
+*.p12
+
+# Logs & Test Outputs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+playwright-report/
+test-results/
+blob-report/
+
+# Dependencies & Build Artifacts
+node_modules
+dist
+dist-ssr
+android/app/build/
+android/.gradle/
+out/
+*.local
+*.apk
+bundle-index-top-modules.json
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Scratch Scripts & CSV Exports
+*.mjs
+!tests/*.mjs
+!playwright.config.mjs
+*.csv
+data_import/
+*.aab
+step_*.txt
+_archive_scripts/
